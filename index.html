@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ff99cc; /* bright pink */
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  margin: 0;
+}
+.container { text-align: center; }
+button {
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%) translateY(-30px);
+}
+#noBtn {
+  background-color: #aaa;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Do You Love Me?</h1>
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 💔</button>
+</div>
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+// Make it work on desktop hover and mobile touch
+noBtn.addEventListener('mouseenter', moveNoButton);
+noBtn.addEventListener('touchstart', moveNoButton);
+
+yesBtn.addEventListener('click', () => {
+  alert("Yay! ❤️ You love nicajoy!");
+});
+
+noBtn.addEventListener('click', () => {
+  alert("Oh no! 💔 Maybe next time...");
+});
+</script>
+</body>
+</html>
